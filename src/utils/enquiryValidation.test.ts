@@ -8,6 +8,8 @@ import {
   buildEnquiryWhatsAppMessage,
 } from './enquiryValidation';
 
+import { SERVICES } from './firmData';
+
 test('normalizePhoneDigits strips formatting characters', () => {
   assert.equal(normalizePhoneDigits('+91 94409-29819'), '919440929819');
   assert.equal(normalizePhoneDigits('(944) 092 9819'), '9440929819');
@@ -35,7 +37,7 @@ test('validateEnquiryForm rejects invalid email and short phone', () => {
     fullName: 'Ramesh Kumar',
     phone: '12345',
     email: 'invalid-email',
-    service: 'Income Tax Services',
+    service: 'Income Tax & Direct Taxation',
     message: 'Need ITR filing assistance for FY 2025-26.',
   });
 
@@ -52,7 +54,7 @@ test('validateEnquiryForm accepts valid submission', () => {
     fullName: 'Priya Sharma',
     phone: '+91 98480 12345',
     email: 'priya.sharma@example.com',
-    service: 'GST Services',
+    service: 'GST & Indirect Tax Services',
     message: 'Looking for monthly GST filing and reconciliation advisory.',
   });
 
@@ -80,12 +82,25 @@ test('buildWhatsAppUrl and buildEnquiryWhatsAppMessage target firm phone 9194409
     fullName: 'Arjun Reddy',
     phone: '9876543210',
     email: 'arjun@example.com',
-    service: 'Financial Advisory',
+    service: 'Tally & Accounting Services',
     message: 'Need business financial guidance.',
   });
   const url = buildWhatsAppUrl(msg);
 
   assert.ok(url.startsWith('https://wa.me/919440929819?text='));
   assert.ok(decodeURIComponent(url).includes('Arjun Reddy'));
-  assert.ok(decodeURIComponent(url).includes('Financial Advisory'));
+  assert.ok(decodeURIComponent(url).includes('Tally & Accounting Services'));
+});
+
+test('SERVICES catalog contains 9 unique entries with valid deliverables', () => {
+  assert.equal(SERVICES.length, 9);
+  const ids = new Set(SERVICES.map((s) => s.id));
+  const titles = new Set(SERVICES.map((s) => s.title));
+  assert.equal(ids.size, 9);
+  assert.equal(titles.size, 9);
+  for (const svc of SERVICES) {
+    assert.ok(svc.code.trim().length > 0);
+    assert.ok(svc.summary.trim().length > 0);
+    assert.ok(svc.deliverables.length >= 4);
+  }
 });
