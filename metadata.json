@@ -1,0 +1,6 @@
+{
+  "name": "Anjaneyulu & Chandra Sekhar Associates (ACS)",
+  "description": "Chartered Accountants and Financial Advisors providing taxation, GST, audit, accounting, and corporate compliance services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
